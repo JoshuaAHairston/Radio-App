@@ -1,0 +1,19 @@
+[project]
+name = "radio-app-backend"
+version = "0.1.0"
+description = "Radio App"
+authors = [
+    { name = "Joshua Ahmath Hairston", email = "hairs3ja@dukes.jmu.edu" },
+]
+requires-python = ">=3.14"
+dependencies = ["fastapi[standard]>=0.168.5", "sqlalchemy>=2.1.10"]
+
+[tool.fastapi]
+entrypoint = "radio-app-backend.main:app"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["ruff>=0.17.8"]
