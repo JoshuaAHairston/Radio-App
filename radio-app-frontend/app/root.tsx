@@ -8,6 +8,8 @@ import {
 } from "react-router";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Header } from "./components/header";
+import { ThemeProvider } from "./components/theme-provider";
 
 import type { Route } from "./+types/root";
 import "./app.css";
@@ -47,9 +49,14 @@ const queryClient = new QueryClient();
 
 export default function App() {
 	return (
-		<QueryClientProvider client={queryClient}>
-			<Outlet />
-		</QueryClientProvider>
+		<ThemeProvider defaultTheme="system" storageKey="vite-ui-theme">
+			<QueryClientProvider client={queryClient}>
+				<div className="flex flex-col h-screen ">
+					<Header />
+					<Outlet />
+				</div>
+			</QueryClientProvider>
+		</ThemeProvider>
 	);
 }
 
